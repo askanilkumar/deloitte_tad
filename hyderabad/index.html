@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategic thinking for dashboard analysts</title>
+<meta name="claude:search" content="An executive-style programme dashboard for a strategic-thinking workshop for dashboard analysts: a 4-hour pre-workshop, 2–3 hours of homework and a 4-hour live in-person lab. Tabs show the overview numbers, every hands-on exercise with click-to-open detail, the homework canvas, mindset evidence and design rules. Light grey and blue, like a CXO programme overview.">
+<style>
+:root{color-scheme:light;--page:#f3f4f6;--surface:#fcfcfb;--raised:#fff;--ink:#0b0b0b;--ink2:#52514e;--muted:#7a7872;--line:rgba(11,11,11,.12);--blue:#2a78d6;--blue-d:#184f95;--blue-l:#cde2fb;--blue-xl:#eaf2fd;--orange:#eb6834;--cap:#0d366b;--cap-ink:#fff;--good:#006300;--scale:1;--font:"Aptos","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--raised:#222221;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--line:rgba(255,255,255,.12);--blue:#3987e5;--blue-d:#86b6ef;--blue-l:#184f95;--blue-xl:#14263f;--orange:#d95926;--cap:#9ec5f4;--cap-ink:#0b0b0b;--good:#0ca30c}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(clamp(15px,.45vw + 9px,20px)*var(--scale));scroll-padding-top:120px}
+html.big{--scale:1.15}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);line-height:1.42;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+.top1{display:flex;align-items:center;gap:1rem;padding:.55rem 1.5rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand strong{display:block;font-size:1.05rem;color:var(--blue-d)}
+.brand span{display:block;color:var(--ink2);font-size:.78rem}
+.mark{width:1.8rem;height:1.8rem;border-radius:8px;background:linear-gradient(135deg,var(--blue-d),var(--blue));flex:none;position:relative}
+.mark::after{content:"";position:absolute;inset:24%;border-left:3px solid #fff;border-bottom:3px solid #fff}
+.badge{font-size:.72rem;font-weight:700;letter-spacing:.04em;border:2px solid var(--blue-d);color:var(--blue-d);border-radius:999px;padding:.15rem .6rem}
+.tools{display:flex;gap:.4rem;margin-left:auto}
+.chip{font-size:.82rem;padding:.34rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;white-space:nowrap;min-height:34px}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tabs{display:flex;gap:.2rem;padding:0 1.5rem;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:.4rem .9rem .45rem;cursor:pointer;text-align:left;white-space:nowrap}
+.tab b{display:block;font-size:.95rem}
+.tab span{display:block;font-size:.74rem;color:var(--muted)}
+.tab:hover{background:var(--blue-xl)}
+.tab[aria-current=page]{border-bottom-color:var(--blue)}
+.tab.last{margin-left:auto}
+</style>
+<header class="top">
+ <div class="top1">
+  <div class="brand"><span class="mark"></span><div><strong>Strategic Thinking for Dashboard Analysts</strong><span>Deloitte · Hyderabad conference workshop · Approach</span></div></div>
+  <span class="badge">PROPOSED</span>
+  <div class="tools"><button class="chip" id="dk" aria-pressed="false">Dark</button><button class="chip" id="bg" aria-pressed="false">Bigger text</button></div>
+ </div>
+ <nav class="tabs" id="tabs">
+  <button class="tab" data-v="overview"><b>Executive Overview</b><span>What are we investing in?</span></button>
+  <button class="tab" data-v="prework"><b>Pre-workshop · 4 h</b><span>What happens online?</span></button>
+  <button class="tab" data-v="homework"><b>Homework · 2–3 h</b><span>What do they do alone?</span></button>
+  <button class="tab" data-v="hyderabad"><b>Hyderabad · 4 h</b><span>What happens in the room?</span></button>
+  <button class="tab" data-v="evidence"><b>Mindset Evidence</b><span>How will we know it worked?</span></button>
+  <button class="tab last" data-v="design"><b>Behind the Design</b><span>Principles and what we need</span></button>
+ </nav>
+</header>
+
+<style>
+main{max-width:1500px;margin:0 auto;padding:1.4rem 1.5rem 3rem}
+.view{display:none}.view.on{display:block}
+h1{font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.12;letter-spacing:-.01em}
+.pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0 1.2rem}
+.pills span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.28rem .8rem;font-size:.85rem}
+.pills .hl{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}
+.sh{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0 .6rem}
+.sh h2{font-size:1.15rem}
+.sh small{color:var(--muted);font-size:.8rem}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem}
+.num{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-align:left;cursor:pointer;position:relative;min-height:8.5rem}
+.num:hover,.card:hover,.stage:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(42,120,214,.12)}
+.num::after,.card::after{content:"›";position:absolute;right:.8rem;top:.6rem;color:var(--muted);font-size:1.1rem}
+.num b{display:block;font-size:clamp(1.9rem,2.8vw,2.7rem);line-height:1.05;letter-spacing:-.02em}
+.num strong{display:block;font-size:.95rem;margin-top:.3rem}
+.num span{display:block;color:var(--ink2);font-size:.8rem;margin-top:.15rem}
+@media(max-width:1100px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.journey{display:grid;grid-template-columns:4fr auto 2fr auto 4fr;gap:.6rem;align-items:stretch}
+.arrow{align-self:center;color:var(--muted);font-size:1.4rem}
+.stage{background:var(--raised);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:12px;padding:.9rem 1.1rem;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:.3rem}
+.stage small{color:var(--ink2);font-size:.8rem;font-weight:600}
+.stage h3{font-size:1.5rem}
+.stage p{font-size:.92rem}
+.stage .o{margin-top:auto;border-top:1px solid var(--line);padding-top:.45rem;font-size:.88rem}
+.stage.mid{border-top-style:dashed}
+.stage.cap{background:var(--cap);color:var(--cap-ink);border-color:var(--cap)}
+.stage.cap small,.stage.cap .o{color:var(--cap-ink);border-color:rgba(255,255,255,.3)}
+@media(max-width:900px){.journey{grid-template-columns:1fr}.arrow{display:none}}
+.hands{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;background:var(--blue-xl);border:1px solid var(--blue-l);border-left:6px solid var(--blue);border-radius:12px;padding:1rem 1.3rem;margin-top:1.2rem}
+.hands b.big{font-size:2.4rem;color:var(--blue-d);line-height:1}
+.hands h3{font-size:1.05rem}
+.hands ul{margin:.35rem 0 0;padding-left:1.1rem;font-size:.9rem;color:var(--ink2);columns:2;column-gap:2rem}
+@media(max-width:760px){.hands{grid-template-columns:1fr}.hands ul{columns:1}}
+.shift{background:var(--raised);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.srow{display:grid;grid-template-columns:1fr 1.5rem 1.1fr 1.4fr;gap:.8rem;padding:.6rem 1rem;border-top:1px solid var(--line);align-items:center;font-size:.92rem}
+.srow:first-child{border-top:0;background:var(--blue-xl);font-size:.78rem;font-weight:700;color:var(--ink2)}
+.srow .f{color:var(--muted);text-decoration:line-through}
+.srow .t{font-weight:700}
+.srow .a{color:var(--blue)}
+.srow .e{color:var(--ink2)}
+@media(max-width:760px){.srow{grid-template-columns:1fr}.srow .a,.srow:first-child{display:none}}
+.ask{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--good);border-radius:10px;padding:1rem 1.3rem;margin-top:1.2rem}
+.ask p{font-size:1.05rem;font-weight:700;max-width:60ch}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:.6rem 1.1rem;cursor:pointer;font-weight:600;min-height:44px}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+</style>
+<main>
+<section class="view" id="v-overview">
+ <h1>From “give me the template” to “what decision must this enable?”</h1>
+ <div class="pills"><span class="hl">Practical · hands-on · no lectures</span><span>25–30 analysts, teams of 5–6</span><span>Tool-agnostic — no Power BI or Tableau build</span><span>Any approved AI tool</span></div>
+
+ <div class="sh"><h2>The programme in six numbers</h2><small>Select any number for the detail.</small></div>
+ <div class="nums" id="nums"></div>
+
+ <div class="sh"><h2>Three stages, one piece of work</h2><small>Select a stage to open it.</small></div>
+ <div class="journey">
+  <button class="stage" data-go="prework"><small>Stage 1 · Virtual · one week before</small><h3>Think</h3><p><b>Pre-workshop thinking lab · 4 h.</b> Set expectations, build one shared thinking language through exercises, hand over the homework.</p><p class="o"><b>Output:</b> the team thinking playbook + homework brief</p></button>
+  <span class="arrow">›</span>
+  <button class="stage mid" data-go="homework"><small>Stage 2 · During the week</small><h3>Apply</h3><p><b>Homework · 2–3 h.</b> Apply the framework alone to one real ask.</p><p class="o"><b>Output:</b> 1-page canvas</p></button>
+  <span class="arrow">›</span>
+  <button class="stage cap" data-go="hyderabad"><small>Stage 3 · In person · Hyderabad</small><h3>Defend</h3><p><b>Application lab · 4 h.</b> Start from their own homework. Senior review, a changed brief, a short deadline.</p><p class="o"><b>Output:</b> executive page + 90-second boardroom story</p></button>
+ </div>
+
+ <div class="hands">
+  <b class="big">16</b>
+  <div><h3>hands-on exercises — every block is something they do, not something they hear</h3>
+  <ul><li>Each block produces a visible output that peers and the trainer challenge</li><li>They work on their own real ask, or a realistic Deloitte-style scenario</li><li>The trainer plays the senior stakeholder, not the lecturer</li><li>AI is used live — and they must show what they rejected</li></ul></div>
+ </div>
+
+ <div class="sh"><h2>Five behaviours we will shift</h2><small>Each one shows up in the work they produce.</small></div>
+ <div class="shift">
+  <div class="srow"><span>FROM</span><span></span><span>TO</span><span>WHAT WE WILL SEE</span></div>
+  <div class="srow"><span class="f">“Give me the template”</span><span class="a">→</span><span class="t">“What decision must this enable?”</span><span class="e">Names the stakeholder and decision before picking any KPI</span></div>
+  <div class="srow"><span class="f">“What data do we have?”</span><span class="a">→</span><span class="t">“What questions need answering?”</span><span class="e">Asks high-value clarifying questions before opening the data</span></div>
+  <div class="srow"><span class="f">“Show every metric”</span><span class="a">→</span><span class="t">“Only metrics that drive action”</span><span class="e">Every KPI has a reason, a trigger and a possible action</span></div>
+  <div class="srow"><span class="f">“Describe the chart”</span><span class="a">→</span><span class="t">“Explain the implication”</span><span class="e">Insights follow What? → So what? → Now what?</span></div>
+  <div class="srow"><span class="f">“AI gave me this answer”</span><span class="a">→</span><span class="t">“AI challenged me; I used judgment”</span><span class="e">Rejects weak AI suggestions and explains why</span></div>
+ </div>
+
+ <div class="ask"><p>Analysts leave able to take a vague dashboard ask, frame the decision, pick the few KPIs that matter, and defend it to a senior — in any tool.</p><button class="btn" data-go="prework">See the pre-workshop exercises</button></div>
+</section>
+
+<style>
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;margin:.2rem 0 1rem;background:var(--line)}
+.bar i{background:var(--blue)}
+.bar i.br{background:var(--line)}
+.bar.cap i{background:var(--blue-d)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:.8rem}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-align:left;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:.3rem}
+.card .tm{display:inline-flex;gap:.4rem;align-items:center;font-size:.78rem;color:var(--ink2);font-weight:600}
+.card .tm i{font-style:normal;background:var(--blue-xl);color:var(--blue-d);border-radius:6px;padding:.08rem .45rem}
+.card h3{font-size:1.02rem;padding-right:1rem}
+.card p{font-size:.88rem;color:var(--ink2)}
+.card .o{margin-top:auto;padding-top:.45rem;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink)}
+.note{font-size:.85rem;color:var(--ink2);background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:.6rem .9rem;margin-top:.8rem}
+.lead{color:var(--ink2);max-width:80ch;margin-top:.4rem}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.opt div{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.opt b{color:var(--blue-d)}
+.opt p{font-size:.9rem;color:var(--ink2);margin-top:.3rem}
+@media(max-width:760px){.opt{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-prework">
+ <h1>Pre-workshop: seven exercises that build one shared thinking language</h1>
+ <div class="pills"><span class="hl">4 hours · virtual · one week before</span><span>I set the expectations here</span><span>Exercises, not slides</span><span>Ends with the homework handed over</span></div>
+ <p class="lead">Each block is a team exercise with a visible output. Select any block to see what the trainer does, what participants do, how AI is used, and how we know it landed.</p>
+ <div class="sh"><h2>Time split</h2><small>Darker = exercise time · light = break</small></div>
+ <div class="bar" id="bar-pre"></div>
+ <div class="cards" id="c-pre"></div>
+ <p class="note">Break (10 min) sits inside the 4 hours. The scenario is a generic, anonymised Tax Clients &amp; Market context — no tax technical expertise needed.</p>
+</section>
+
+<section class="view" id="v-homework">
+ <h1>Homework: one page of thinking — not a finished dashboard</h1>
+ <div class="pills"><span class="hl">2–3 hours · on their own · during the week</span><span>Suggest 3 short sittings</span><span>Becomes the starting point in Hyderabad</span></div>
+ <p class="lead">A one-page Decision-to-Insight Canvas. Nobody walks into Hyderabad cold: their own work is what we test in the room. Select a step for its quality bar and how it is used at the conference.</p>
+ <div class="sh"><h2>Pick one problem</h2></div>
+ <div class="opt">
+  <div><b>Option A · their own ask</b><p>An approved or anonymised dashboard request from their current work. Best transfer to Monday.</p></div>
+  <div><b>Option B · trainer-provided scenario</b><p>“The Tax Clients &amp; Market leadership team wants a concise view of client coverage, opportunity health, engagement and areas requiring leadership attention for the next review. Data is fragmented, the turnaround is short, and leadership has not specified which KPIs they want.” Strategic framing only — no tax expertise needed.</p></div>
+ </div>
+ <div class="sh"><h2>Eight steps on one canvas</h2><small>Suggested minutes, about 2.5 hours in total.</small></div>
+ <div class="bar" id="bar-hw"></div>
+ <div class="cards" id="c-hw"></div>
+</section>
+
+<section class="view" id="v-hyderabad">
+ <h1>Hyderabad: their own work, pressure-tested like a real client review</h1>
+ <div class="pills"><span class="hl">4 hours · in person</span><span>No introductions round</span><span>Trainer plays the senior leader</span><span>Paper, whiteboard, laptops for AI</span></div>
+ <p class="lead">3.5-hour core plus a 30-minute showcase. We start from their homework, challenge it, change the brief, and end with a 90-second boardroom story. Select a block for the detail.</p>
+ <div class="sh"><h2>Time split</h2><small>Darker = exercise time · light = break</small></div>
+ <div class="bar cap" id="bar-hy"></div>
+ <div class="cards" id="c-hy"></div>
+ <p class="note">If only 3.5 hours are available, the advisory-board showcase is dropped and strong examples are used in the close instead.</p>
+</section>
+
+<style>
+.tbl{background:var(--raised);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.trow{display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr 1.6fr;gap:.8rem;padding:.65rem 1rem;border-top:1px solid var(--line);align-items:center;font-size:.9rem;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer}
+.trow:hover{background:var(--blue-xl)}
+.trow.h{cursor:default;background:var(--blue-xl);border-top:0;font-size:.78rem;font-weight:700;color:var(--ink2)}
+.trow .m{color:var(--muted)}
+.trow .s{font-weight:600}
+@media(max-width:760px){.trow{grid-template-columns:1fr}.trow.h{display:none}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.three div{background:var(--raised);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:12px;padding:.9rem 1rem}
+.three div:last-child{background:var(--cap);color:var(--cap-ink);border-color:var(--cap)}
+.three small{font-size:.8rem;font-weight:600;opacity:.8}
+.three h3{font-size:1.15rem;margin:.2rem 0 .3rem}
+.three p{font-size:.9rem}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem}
+.tl div{border-left:3px solid var(--blue);padding:.3rem .7rem}
+.tl b{display:block;font-size:.92rem}
+.tl span{display:block;font-size:.82rem;color:var(--ink2)}
+.tl em{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:.2rem}
+@media(max-width:900px){.tl{grid-template-columns:1fr 1fr}}
+</style>
+<section class="view" id="v-evidence">
+ <h1>We verify the shift in thinking — not just engagement</h1>
+ <div class="pills"><span class="hl">6 dimensions · 3 checkpoints</span><span>No exams, no grades</span><span>Light-touch, built into the exercises</span></div>
+ <div class="sh"><h2>Same behaviour, checked three times</h2></div>
+ <div class="three">
+  <div><small>Pre-workshop</small><h3>Baseline</h3><p>Cold-open card captures their instinct before any teaching.</p></div>
+  <div><small>Homework</small><h3>Independent transfer</h3><p>The canvas shows whether they can apply it alone.</p></div>
+  <div><small>Hyderabad</small><h3>Under pressure</h3><p>Hot seat, changed brief and AI red team test it live.</p></div>
+ </div>
+ <div class="sh"><h2>Six thinking dimensions</h2><small>Select a row for the evidence at each point and the success indicator.</small></div>
+ <div class="tbl" id="dims"></div>
+ <div class="sh"><h2>Light-touch measurement</h2></div>
+ <div class="tl" id="meas"></div>
+</section>
+
+<style>
+.prin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem}
+.prin div{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.prin b{display:flex;align-items:center;justify-content:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--blue);color:#fff;font-size:.9rem;margin-bottom:.5rem}
+.prin h3{font-size:1rem}
+.prin p{font-size:.86rem;color:var(--ink2);margin-top:.25rem}
+@media(max-width:1000px){.prin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.two div{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem}
+.two h3{font-size:1rem}
+.two ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.9rem;color:var(--ink2)}
+.two li{margin:.25rem 0}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-design">
+ <h1>Behind the design</h1>
+ <div class="sh"><h2>Five design principles</h2></div>
+ <div class="prin">
+  <div><b>1</b><h3>Decision before dashboard</h3><p>Every exercise begins with audience and decision, never a chart type or tool.</p></div>
+  <div><b>2</b><h3>Ambiguity is intentional</h3><p>Briefs are incomplete. Participants must ask for what they need instead of waiting for seniors.</p></div>
+  <div><b>3</b><h3>Artefacts, not lectures</h3><p>Each module produces something visible that peers and the trainer can challenge.</p></div>
+  <div><b>4</b><h3>AI as challenger</h3><p>AI broadens options; participants reject or reshape weak suggestions using judgment.</p></div>
+  <div><b>5</b><h3>Evidence of transfer</h3><p>Baseline → homework → conference behaviour is compared, so the shift is observable.</p></div>
+ </div>
+ <div class="sh"><h2>How every exercise runs</h2></div>
+ <div class="two">
+  <div><h3>Clear before they start</h3><ul><li>Written brief for every exercise, sent as a file</li><li>A worked example on screen before teams begin</li><li>A clear “done” — what a complete answer looks like</li></ul></div>
+  <div><h3>Everyone contributes</h3><ul><li>Named roles inside every team</li><li>A new presenter each round</li><li>Peer challenge uses a rubric, not opinions on colours and layout</li></ul></div>
+ </div>
+ <div class="sh"><h2>What we need from Deloitte</h2></div>
+ <div class="two">
+  <div><h3>For the pre-workshop</h3><ul><li>A date one week before the conference, on Teams</li><li>Participant list, so teams can be mixed across functions</li><li>A route to send the homework brief and canvas as files</li><li>Guidance on which live asks can be used (anonymised is fine)</li></ul></div>
+  <div><h3>For Hyderabad</h3><ul><li>Room with team tables, wall space or flip charts, markers</li><li>Screen and projector; laptops for the AI red-team block</li><li>The approved AI tool participants may use</li><li>2–3 leaders for the showcase panel (optional)</li></ul></div>
+ </div>
+</section>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);background:var(--surface);padding:.7rem 1.5rem;font-size:.8rem;color:var(--ink2)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--surface);z-index:50;box-shadow:-8px 0 30px rgba(0,0,0,.2);transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column}
+.open .scrim{display:block}.open .drawer{transform:none}
+.dh{display:flex;align-items:center;gap:1rem;padding:.9rem 1.3rem;border-bottom:1px solid var(--line)}
+.dh h2{font-size:1.05rem;flex:1}
+.db{padding:1rem 1.3rem;overflow-y:auto;flex:1}
+.db .k{display:flex;align-items:center;gap:.5rem;color:var(--ink2);font-size:.85rem}
+.db .k i{font-style:normal;background:var(--blue);color:#fff;border-radius:50%;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+.db h3{font-size:1.3rem;margin:.4rem 0 .6rem}
+.fl{border-top:1px solid var(--line);padding:.7rem 0}
+.fl small{display:block;color:var(--ink2);font-size:.78rem;font-weight:700;margin-bottom:.2rem}
+.fl p{font-size:.98rem}
+.df{display:flex;justify-content:space-between;padding:.8rem 1.3rem;border-top:1px solid var(--line)}
+</style>
+<footer class="foot">Built from the 8-hour design workbook: executive view, pre-work, conference, homework and mindset evidence. Designed and facilitated by Anil Kumar S, U-Next.</footer>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Detail">
+ <div class="dh"><h2 id="dt">Detail</h2><button class="chip" id="dc">Close</button></div>
+ <div class="db" id="dbody"></div>
+ <div class="df"><button class="chip" id="dp">← Previous</button><button class="chip" id="dn">Next →</button></div>
+</aside>
+
+<script>
+{
+const NUMS=[
+ {b:"4 h",s:"Pre-workshop",d:"Virtual, one week before",t:"Pre-workshop · 4 hours",f:[["What","A virtual thinking lab. I set expectations, build one shared thinking language and expose current habits safely."],["Exercises","Cold open, leader lens, question quality lab, KPI kill/keep, insight lab, build the playbook, homework launch."],["Output","Stakeholder–decision canvas, 7-question brief challenge, 5-KPI logic matrix, 3 insight cards, team thinking playbook."]],go:"prework"},
+ {b:"2–3 h",s:"Homework",d:"Alone, during the week",t:"Homework · 2–3 hours",f:[["What","A one-page Decision-to-Insight Canvas on their own ask or our scenario."],["Why it matters","It is the starting point in Hyderabad. Their own work is what we challenge in the room."],["Suggested pace","Three short sittings across the week."]],go:"homework"},
+ {b:"4 h",s:"Live in Hyderabad",d:"3.5 h core + 30 min showcase",t:"Hyderabad · 4 hours",f:[["What","An in-person application lab inside the conference."],["Flow","Re-entry, peer gallery, senior hot seat, the brief changes, architecture sprint, AI red team, 90-second story, showcase, commitment close."],["Output","Executive wireframe, AI judgment log, 90-second boardroom story."]],go:"hyderabad"},
+ {b:"16",s:"Hands-on exercises",d:"7 online + 9 in the room",t:"16 hands-on exercises",f:[["What","Every block is an exercise with an output. There is no lecture-only block."],["Pre-workshop (7)","Cold open · Boardroom hot seat · Question ladder · KPI kill/keep · Data detective · Thinking playbook · Homework commitment."],["Hyderabad (9)","Quality vote · Gallery walk · Senior hot seat · Ambiguity twist · Architecture sprint · AI red team · 90-second pitch · Advisory board · Commitment."]]},
+ {b:"5",s:"Behaviour shifts",d:"From template to decision",t:"Five behaviour shifts",f:[["1","“Give me the template” → “What decision must this enable?”"],["2","“What data do we have?” → “What questions do we need answered?”"],["3","“Show every metric” → “Choose only metrics that drive action”"],["4","“Describe the chart” → “Explain the implication”"],["5","“AI gave me this answer” → “AI challenged my thinking; I used judgment”"]]},
+ {b:"3",s:"Evidence checkpoints",d:"Baseline · homework · live",t:"How the change is shown",f:[["Baseline","Pre-workshop cold-open card: do they start with tool and data, or audience and decision?"],["Homework","A simple rubric on the canvas — not grades."],["Hyderabad","The cold-open question is repeated at the close and compared with the baseline."],["Optional","Manager pulse 4–6 weeks later."]],go:"evidence"}
+];
+const F=["Trainer does","Participants do","Output","Thinking built","How we know they got it","AI role","Facilitation note"];
+const PRE=[
+ [15,"Cold open","“What would you do first?”","Show an intentionally vague request: “Leadership needs a Tax Clients & Market dashboard by Friday.” No teaching yet.","Individually write the first 3 actions they would take, then compare in pairs.","Baseline behaviour card","Surfaces the build-first, template-first instinct without judgement.","We count how many start with tool, data or template versus audience, decision or questions.","No AI. Human instinct first.","Not corrected now. Kept for comparison at the end of Hyderabad."],
+ [35,"Leader lens: decision before dashboard","Boardroom hot seat","Introduce Stakeholder → Decision → Questions → Evidence. Model one example from a leadership viewpoint.","Teams get a leader persona and must identify what that leader is trying to decide — not what they want to see.","Stakeholder–decision canvas","Shifts from dashboard-as-report to dashboard-as-decision-support.","Teams must state one clear decision sentence before they may discuss KPIs.","Optional, only after the team draft — to generate alternative stakeholder questions.","Vague verbs like monitor and understand are challenged: “what decision changes?”"],
+ [45,"Question quality lab","Do not accept the brief","Teach a 4-level question ladder: factual → diagnostic → decision → strategic.","Teams improve a weak list of analyst questions, then write 7 questions they would ask a senior before starting.","7-question brief challenge","Builds confidence to clarify ambiguity instead of waiting for a template.","At least 3 questions uncover purpose, decision or priority — not data fields.","Teams write 5 first. AI adds 10. Teams must reject at least half and explain why.","Quality of questions is rewarded, not the number."],
+ [10,"Break and reset","Inside the 4 hours","Two provocative prompts on screen for optional discussion.","Informal peer conversation.","—","Cognitive reset.","Listen for language shift: decision, audience, why, action.","—","Kept inside the 4 hours.",1],
+ [50,"KPI kill / keep","From metric to management signal","Introduce Decision → Question → KPI → Signal/Threshold → Action. Outcome vs activity, leading vs lagging.","Teams get 12–15 candidate metrics and may keep only 5. Defend each one, kill the rest.","5-KPI logic matrix","Moves from “available metric” to “useful management signal”.","For every KPI: “if this changes, what might the leader do differently?”","AI may challenge the selection or propose missing KPIs; the team accepts or rejects with a reason.","Chart selection is kept out of the conversation at this stage."],
+ [45,"Insight lab: data detective","What? → So what? → Now what?","Show a cluttered legacy dashboard or a small data snapshot with several possible observations.","Find 3 observations, turn each into an implication, then state the next question or action. Add one “what else would I need to know?”","3 insight cards","Deepens interpretation; stops people simply narrating numbers.","A valid insight must carry an implication or decision relevance. Observations alone do not pass.","Only after teams write their own; participants flag speculation versus evidence.","Generic, anonymised Tax Clients & Market context. No tax expertise needed."],
+ [25,"Build the thinking playbook","Owned, not memorised","Ask teams to rebuild the framework from the exercises, instead of showing it first.","Sequence cards into THINK → FRAME → FOCUS → TELL and write one rule under each.","Team thinking playbook","Makes the framework theirs.","Each team names one behaviour they will stop and one they will start.","No AI.","Trainer consolidates the language into one shared model."],
+ [15,"Homework launch","Expectations for Hyderabad","Explain the one-week challenge, the quality bar, confidentiality options and how the work is used at the conference.","Choose an approved/anonymised live ask or the trainer scenario, and commit to one.","Homework brief + selected problem","Creates independent transfer between sessions.","They restate the homework in their own words and name the leadership decision they will explore.","Allowed, but an “AI challenge / rejection” note is mandatory.","Sent as a written file as well as explained live; must feel like real work, not an academic assignment."]
+];
+const HY=[
+ [10,"Re-entry, no icebreaker","Straight back into the work","Open with 3 anonymous homework excerpts: one strong question, one weak KPI, one strong insight.","Vote: “Which one shows senior-level thinking, and why?”","Shared quality criteria","Reconnects to the pre-workshop instantly; no hour lost to orientation.","Participants use the framework vocabulary without prompting.","Live vote / table discussion","No generic introductions; continuity is assumed."],
+ [30,"Homework gallery and peer challenge","Critique thinking, not formatting","Set up a fast gallery walk. Give a challenge rubric, not answers.","Teams review two other canvases and leave one “strong”, one “question”, one “challenge”.","Peer feedback on each canvas","Builds the ability to critique thinking, not formatting.","Feedback refers to decision, assumptions, KPI logic or implication — not colours or layout.","Gallery walk on the walls","Each team reviews two canvases."],
+ [35,"Senior stakeholder pressure test","“Why this KPI? What are you assuming?”","Act as a senior leader and ask uncomfortable but realistic questions.","Each team defends one part of its homework and may revise it live.","Revised decision and KPI rationale","Independence and confidence under review.","Teams change their work when evidence warrants it, rather than defending weak choices.","Hot seat","Trainer challenges reasoning; does not supply the answer."],
+ [35,"Ambiguity twist: the brief changes","Adaptive thinking under deadline","Reveal new information: different audience, tighter deadline, missing data, or a conflicting leadership priority.","20 minutes to decide what changes and what stays. Must kill at least one earlier assumption or KPI.","Version 2 strategy","Adaptive thinking under short turnaround.","Teams explain why the new context changes priorities.","Timed challenge","The closest simulation of real client work."],
+ [10,"Break","Reset before the sprint","—","—","—","Reset before the design sprint.","—","—","Hard stop.",1],
+ [45,"Dashboard architecture sprint","Still tool-agnostic","Introduce one principle: page flow follows the leader’s decision journey.","Build a low-fidelity wireframe in 3 layers: executive signal → diagnostic explanation → action / next question.","1-page executive wireframe","Connects strategic thinking to design without becoming a software class.","Every element on the page traces back to a question or KPI on the canvas.","Paper, whiteboard or a simple digital canvas","No Power BI, Tableau or Excel build. The value is the architecture and the rationale."],
+ [30,"AI red team","AI as challenger, not authority","Give a standard prompt that asks AI to critique blind spots, alternative explanations, missing KPIs and unsupported claims.","Run the critique, then label each point Accept / Modify / Reject — with a reason.","AI judgment log","AI as a thinking partner, not an answer authority.","Quality is judged by the rejection rationale, not by using more AI.","Team red team","Any approved AI tool; the activity stays vendor-agnostic."],
+ [20,"90-second boardroom narrative","Advise, do not narrate","Teach one structure: decision context → signal → so what → recommendation / next question.","Each team prepares and rehearses a 90-second leadership briefing.","90-second executive story","From presenting a dashboard to advisory communication.","No chart-by-chart narration; the message carries an implication and a next step.","Rapid pitch","Strictly timed — the constraint forces prioritisation."],
+ [20,"Advisory-board showcase","Make good thinking visible","Select 3–4 teams; act as a leadership panel and ask one follow-up each.","Present and respond live.","Visible exemplars for the whole group","Makes the desired behaviour socially visible and memorable.","The audience can say what made the thinking strong.","Conference showcase","Deloitte leaders welcome on the panel. Dropped if only 3.5 h is available."],
+ [5,"Commitment close","Back to the cold open","Return to the cold-open question from the pre-workshop.","Write: “Next time I receive a vague dashboard ask, my first action will be…”","Personal behaviour commitment","Closes the loop from baseline to changed approach.","Language is compared with the original baseline card.","Individual reflection","A few anonymised responses are collected as evidence of the shift."]
+];
+const HF=["Key question","Deliverable","Quality bar","AI use","How it is used in Hyderabad"];
+const HW=[
+ [15,"Restate the ask","What have I actually been asked to solve?","Original ask + improved problem statement","Problem statement names the audience and decision, not just “build a dashboard”.","No AI at first.","Compared with peer versions."],
+ [15,"Define leader + decision","Who will use this, and what decision might change?","1 stakeholder + 1 decision sentence","Decision is specific enough to drive KPI choice.","AI may suggest other stakeholders after the first draft.","Used in the senior pressure test."],
+ [25,"Ask the right questions","What must I clarify before I touch the data?","Top 7 questions + 3 assumptions","At least 3 are strategic or decision questions. Where possible, test two of them with a senior colleague.","AI can generate alternatives; weak ones are rejected.","Peers challenge the questions."],
+ [30,"Build KPI logic","Which signals would actually change action?","Max 5 KPIs with rationale + trigger/action","No KPI without “why it matters” and “what action it could trigger”.","AI may challenge completeness.","KPI defence in the hot seat."],
+ [20,"Form hypotheses","What might the data show, and what would I need to validate?","3 hypotheses / insight possibilities","Hypothesis is clearly separated from evidence.","Allowed; speculation is marked.","Feeds the insight discussion."],
+ [25,"Sketch the decision flow","What should the leader see first, second, third?","Rough 1-page wireframe, on paper is fine","Structure follows the decision journey, not the available charts.","Optional.","Refined in the architecture sprint."],
+ [10,"AI judgment note","What did AI suggest that I deliberately did NOT accept?","1 Accept / Modify / Reject example","Rejection is based on context, evidence or decision relevance.","Required.","Used in the AI red team."],
+ [10,"Prepare a 60-second explanation","Can I explain my thinking without walking through every chart?","60-second verbal summary","Decision → signal → implication → next step.","AI may critique clarity after the first draft.","Becomes the 90-second boardroom story."]
+];
+const DIM=[
+ ["Decision orientation","Starts with template, tool or data","Starts with stakeholder + decision","Cold-open response","Decision sentence","Defends the decision in the hot seat","Ask “what decision changes?”","Most teams state the decision before KPI discussion."],
+ ["Question quality","Asks mainly for fields, dates, formats","Asks purpose, priority, trade-off, context","7-question challenge","Top 7 questions","Reframes after the twist","Classify questions by depth","At least 3 strategic or decision questions per team."],
+ ["KPI judgment","Uses what is available or familiar","Selects few metrics tied to action","KPI kill/keep","5-KPI logic","Kills or revises a KPI after new context","Require trigger and action for each KPI","No KPI survives without a rationale."],
+ ["Insight depth","Narrates number movement","Explains implication + next question or action","Insight cards","Hypotheses","Boardroom story","“X went up/down” is not accepted as an insight","Stories include So what + Now what."],
+ ["Adaptability","Waits for a senior to resolve ambiguity","Makes assumptions explicit and revises them","Brief challenge","Assumption list","Ambiguity twist","Look for conscious revision","Teams can state what changed and why."],
+ ["AI judgment","Accepts the generated answer","Uses AI to challenge, applies judgment","Question / KPI critique","Accept / Modify / Reject note","AI red team","Ask “what did you reject?”","Teams explain at least one justified rejection."]
+];
+const MEAS=[["Start of pre-workshop","Anonymous 3-action baseline","% starting with build/tool/data vs decision/questions"],["End of pre-workshop","One stop / start behaviour","Language shift and clarity of the framework"],["Homework","Simple artefact rubric (not grades)","Decision clarity, question depth, KPI rationale, insight logic, AI judgment"],["End of Hyderabad","Repeat the cold-open + 1-minute reflection","First action and reasoning compared with baseline"],["Optional, 4–6 weeks later","Manager pulse / sample work review","Are juniors asking better questions and needing less step-by-step direction?"]];
+
+const $=s=>document.querySelector(s);
+const fl=(l,v)=>`<div class="fl"><small>${l}</small><p>${v}</p></div>`;
+
+/* drawer */
+let list=[],idx=0;
+const render=()=>{const it=list[idx];$("#dt").textContent=it.title;$("#dbody").innerHTML=`<div class="k"><i>${it.icon}</i>${it.meta}</div><h3>${it.h}</h3>`+it.f.map(x=>fl(x[0],x[1])).join("")+(it.go?`<p style="margin-top:1rem"><button class="btn ghost" data-go="${it.go}">Open this stage</button></p>`:"");$("#dp").disabled=idx===0;$("#dn").disabled=idx===list.length-1;};
+const openD=(l,i)=>{list=l;idx=i;render();document.body.classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#dc").focus();};
+const closeD=()=>{document.body.classList.remove("open");$("#drawer").setAttribute("aria-hidden","true");};
+$("#dc").onclick=closeD;$("#scrim").onclick=closeD;
+$("#dp").onclick=()=>{if(idx>0){idx--;render();}};
+$("#dn").onclick=()=>{if(idx<list.length-1){idx++;render();}};
+document.addEventListener("keydown",e=>{if(!document.body.classList.contains("open"))return;if(e.key==="Escape")closeD();if(e.key==="ArrowRight")$("#dn").click();if(e.key==="ArrowLeft")$("#dp").click();});
+
+/* numbers */
+const LN=NUMS.map((n,i)=>({title:"Programme in numbers",icon:i+1,meta:n.d,h:n.b+" · "+n.s,f:n.f,go:n.go}));
+$("#nums").innerHTML=NUMS.map((n,i)=>`<button class="num" data-i="${i}"><b>${n.b}</b><strong>${n.s}</strong><span>${n.d}</span></button>`).join("");
+$("#nums").onclick=e=>{const b=e.target.closest(".num");if(b)openD(LN,+b.dataset.i);};
+
+/* activity cards */
+const build=(rows,el,bar,tag)=>{
+ const ex=rows.filter(r=>!r[10]);
+ const L=ex.map((r,i)=>({title:tag,icon:i+1,meta:r[0]+" min",h:r[1],f:F.map((l,k)=>[l,r[k+3]])}));
+ let n=0;
+ $(el).innerHTML=rows.map(r=>r[10]?`<div class="card" style="cursor:default;background:none;border-style:dashed"><span class="tm"><i>${r[0]} min</i></span><h3>${r[1]}</h3><p>${r[2]}</p></div>`:`<button class="card" data-i="${n++}"><span class="tm"><i>${r[0]} min</i>Exercise ${n}</span><h3>${r[1]}</h3><p>${r[4]}</p><p class="o"><b>Output:</b> ${r[5]}</p></button>`).join("").replace(/::after/g,"");
+ $(el).onclick=e=>{const b=e.target.closest("button.card");if(b)openD(L,+b.dataset.i);};
+ $(bar).innerHTML=rows.map(r=>`<i ${r[10]?'class="br"':""} style="flex:${r[0]}" title="${r[1]} · ${r[0]} min"></i>`).join("");
+};
+build(PRE,"#c-pre","#bar-pre","Pre-workshop · 4 h");
+build(HY,"#c-hy","#bar-hy","Hyderabad · 4 h");
+
+/* homework */
+const LH=HW.map((r,i)=>({title:"Homework · 2–3 h",icon:i+1,meta:"About "+r[0]+" min",h:r[1],f:HF.map((l,k)=>[l,r[k+2]])}));
+$("#c-hw").innerHTML=HW.map((r,i)=>`<button class="card" data-i="${i}"><span class="tm"><i>${r[0]} min</i>Step ${i+1}</span><h3>${r[1]}</h3><p>${r[2]}</p><p class="o"><b>Deliverable:</b> ${r[3]}</p></button>`).join("");
+$("#c-hw").onclick=e=>{const b=e.target.closest(".card");if(b)openD(LH,+b.dataset.i);};
+$("#bar-hw").innerHTML=HW.map(r=>`<i style="flex:${r[0]}" title="${r[1]} · ${r[0]} min"></i>`).join("");
+
+/* dims */
+const DF=["Mechanical behaviour","Strategic behaviour","Pre-workshop evidence","Homework evidence","Hyderabad evidence","Trainer check","Success indicator"];
+const LD=DIM.map((r,i)=>({title:"Mindset evidence",icon:i+1,meta:"Thinking dimension",h:r[0],f:DF.map((l,k)=>[l,r[k+1]])}));
+$("#dims").innerHTML=`<div class="trow h"><span>DIMENSION</span><span>FROM (mechanical)</span><span>TO (strategic)</span><span>SUCCESS INDICATOR</span></div>`+DIM.map((r,i)=>`<button class="trow" data-i="${i}"><span class="s">${r[0]}</span><span class="m">${r[1]}</span><span>${r[2]}</span><span>${r[7]}</span></button>`).join("");
+$("#dims").onclick=e=>{const b=e.target.closest("button.trow");if(b)openD(LD,+b.dataset.i);};
+$("#meas").innerHTML=MEAS.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span><em>${m[2]}</em></div>`).join("");
+
+/* tabs */
+const views=["overview","prework","homework","hyderabad","evidence","design"];
+const show=v=>{if(!views.includes(v))v="overview";document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.querySelectorAll(".tab").forEach(t=>t.toggleAttribute("aria-current",t.dataset.v===v)||t.setAttribute("aria-current",t.dataset.v===v?"page":"false"));document.querySelectorAll(".tab").forEach(t=>{if(t.dataset.v===v)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current");});window.scrollTo(0,0);};
+$("#tabs").onclick=e=>{const t=e.target.closest(".tab");if(t)location.hash=t.dataset.v;};
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){closeD();location.hash=g.dataset.go;}});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* tools */
+$("#dk").onclick=()=>{const d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"light":"dark";$("#dk").setAttribute("aria-pressed",String(!d));};
+$("#bg").onclick=()=>{const b=document.documentElement.classList.toggle("big");$("#bg").setAttribute("aria-pressed",String(b));};
+}
+</script>
+</body>
+</html>
