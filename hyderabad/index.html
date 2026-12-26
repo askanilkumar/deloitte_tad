@@ -52,7 +52,7 @@ button{font:inherit;color:inherit}
   <button class="tab" data-v="overview"><b>Executive Overview</b><span>What are we investing in?</span></button>
   <button class="tab" data-v="prework"><b>Pre-workshop · 4 h</b><span>What happens online?</span></button>
   <button class="tab" data-v="homework"><b>Canvas Lab · 40 min</b><span>Inside the pre-workshop</span></button>
-  <button class="tab" data-v="hyderabad"><b>Hyderabad · 4 h</b><span>What happens in the room?</span></button>
+  <button class="tab" data-v="hyderabad"><b>Workshop · 4 h</b><span>What happens in the room?</span></button>
   <button class="tab" data-v="evidence"><b>Mindset Evidence</b><span>How will we know it worked?</span></button>
   <button class="tab risk" data-v="risks"><b>Constraints &amp; Risks</b><span>What is agreed, and its impact</span></button>
   <button class="tab last" data-v="design"><b>Behind the Design</b><span>Principles and what we need</span></button>
@@ -358,7 +358,7 @@ div.card{cursor:default}
 const NUMS=[
  {b:"4 h",s:"Pre-workshop",d:"Virtual, one week before",t:"Pre-workshop · 4 hours",f:[["What","A virtual thinking lab. I set expectations, build one shared thinking language, and each person ends with their own canvas."],["Exercises","Cold open, leader lens, question quality lab, KPI kill/keep, insight lab, canvas lab, playbook and close."],["Built on the clock","Four hours of 55 minutes each, with Deloitte’s 5-question CPE poll at the end of every hour."]],go:"prework"},
  {b:"40 min",s:"Canvas lab",d:"Last hour of the pre-workshop",t:"Canvas lab · 40 minutes",f:[["What","Each person builds a one-page canvas, alone, on their own ask or our scenario. Five timed steps, with a finished sample shown first."],["Why it matters","It is the starting point in Hyderabad. Their own work is what we challenge in the room."],["Nothing between sessions","There is no homework and nothing is submitted. Participants keep the canvas and bring it to Hyderabad."]],go:"homework"},
- {b:"4 h",s:"Live in Hyderabad",d:"In person, four 55-minute hours",t:"Hyderabad · 4 hours",f:[["What","An in-person application lab inside the conference."],["Flow","Re-entry, peer gallery, senior hot seat, the brief changes, architecture sprint, AI red team, 90-second story, boardroom round, commitment close."],["Output","Executive wireframe, AI judgment log, 90-second boardroom story from every team."]],go:"hyderabad"},
+ {b:"4 h",s:"Live in Hyderabad",d:"In person, four 55-minute hours",t:"Workshop · 4 hours",f:[["What","An in-person application lab inside the conference."],["Flow","Re-entry, peer gallery, senior hot seat, the brief changes, architecture sprint, AI red team, 90-second story, boardroom round, commitment close."],["Output","Executive wireframe, AI judgment log, 90-second boardroom story from every team."]],go:"hyderabad"},
  {b:"16",s:"Hands-on exercises",d:"7 online + 9 in the room",t:"16 hands-on exercises",f:[["What","Every block is an exercise with an output. There is no lecture-only block."],["Pre-workshop (7)","Cold open · Boardroom hot seat · Question ladder · KPI kill/keep · Data detective · Canvas lab · Playbook and close."],["Hyderabad (9)","Quality vote · Gallery walk · Senior hot seat · Ambiguity twist · Architecture sprint · AI red team · 90-second story prep · Boardroom round · Commitment."]]},
  {b:"8",s:"CPE polls",d:"Deloitte’s, 5 questions each hour",or:1,t:"Deloitte’s hourly CPE poll",f:[["What","A 5-question poll at the end of every hour, run by Deloitte for CPE credit, in both sessions."],["Questions","We supply all 40 questions, 5 per hour, each block mapped to the content of that hour."],["How we built for it","Each hour holds 55 minutes of work, so the poll always falls between exercises, never inside one."],["Time used","20 minutes per session, 40 minutes across the programme."]],go:"risks"},
  {b:"3",s:"Evidence checkpoints",d:"Baseline · canvas · live",t:"How the change is shown",f:[["Baseline","Pre-workshop cold-open card: do they start with tool and data, or audience and decision?"],["Canvas lab","Observed live: three volunteers share their canvas on screen. No files are collected."],["Hyderabad","The cold-open question is repeated at the close and compared with the baseline."],["Optional","Manager pulse 4–6 weeks later."]],go:"evidence"}
@@ -435,7 +435,7 @@ const build=(hours,el,bar,tag)=>{
  $(el).onclick=e=>{const b=e.target.closest("button.card");if(b)openD(L,+b.dataset.i);};
 };
 build(PRE,"#c-pre","#bar-pre","Pre-workshop · 4 h");
-build(HY,"#c-hy","#bar-hy","Hyderabad · 4 h");
+build(HY,"#c-hy","#bar-hy","Workshop · 4 h");
 
 const LH=HW.map((r,i)=>({title:"Canvas lab · 40 min",icon:i+1,meta:r[0]+" · about 8 min",h:r[1],f:HF.map((l,k)=>[l,r[k+2]])}));
 $("#c-hw").innerHTML=HW.map((r,i)=>`<button class="card" data-i="${i}"><span class="tm"><i>~8 min</i>${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p><p class="o"><b>Deliverable:</b> ${r[3]}</p></button>`).join("");
